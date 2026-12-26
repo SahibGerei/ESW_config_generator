@@ -24,17 +24,13 @@ export default function ConfigResult({ data, onReset }) {
     }
   }
 
-  // Запасной метод копирования через временный элемент textarea
   const fallbackCopy = (text) => {
-    const textArea = document.createElement("textarea")
+    const textArea = document.createElement('textarea')
     textArea.value = text
-    
-    // Скрываем элемент, чтобы избежать визуальных скачков интерфейса
-    textArea.style.position = "fixed"
-    textArea.style.top = "0"
-    textArea.style.left = "0"
-    textArea.style.opacity = "0"
-    
+    textArea.style.position = 'fixed'
+    textArea.style.top = '0'
+    textArea.style.left = '0'
+    textArea.style.opacity = '0'
     document.body.appendChild(textArea)
     textArea.focus()
     textArea.select()
@@ -43,12 +39,12 @@ export default function ConfigResult({ data, onReset }) {
       const successful = document.execCommand('copy')
       if (successful) {
         setCopied(true)
-        setTimeout(() => setCopied(false), 2000) // Возвращаем текст кнопки через 2 секунды
+        setTimeout(() => setCopied(false), 2000)
       } else {
         console.warn('Fallback: Copy command failed')
       }
     } catch (err) {
-      console.error('Fallback: Oops, unable to copy', err)
+      console.error('Fallback: Unable to copy', err)
     }
 
     document.body.removeChild(textArea)
@@ -57,7 +53,6 @@ export default function ConfigResult({ data, onReset }) {
   const handleCopy = () => {
     const textToCopy = typeof template === 'string' ? template : JSON.stringify(template, null, 2)
 
-    // Сначала пробуем современный Clipboard API
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(textToCopy)
         .then(() => {
@@ -66,10 +61,9 @@ export default function ConfigResult({ data, onReset }) {
         })
         .catch((err) => {
           console.warn('Clipboard API failed, trying fallback...', err)
-          fallbackCopy(textToCopy) // Если API выдало ошибку, используем запасной вариант
+          fallbackCopy(textToCopy)
         })
     } else {
-      // Если Clipboard API не поддерживается (или контекст небезопасный)
       fallbackCopy(textToCopy)
     }
   }
@@ -77,68 +71,42 @@ export default function ConfigResult({ data, onReset }) {
   const handleDownload = () => {
     const blob = new Blob([template], { type: 'text/plain' })
     const url = URL.createObjectURL(blob)
-
-    // Формируем имя файла: SwitchType_Sysname_IP_config.txt
     const parts = [data?.switchType, data?.sysname, data?.ip, 'config'].filter(Boolean)
     const fileName = parts.join('_') + '.txt'
-
-    // Создаем ссылку для скачивания
     const a = document.createElement('a')
     a.href = url
     a.download = fileName
-
-    // Для обычных браузеров
     a.click()
-
-    // Попытка открыть в новой вкладке (для Telegram Web/MiniApp)
     window.open(url, '_blank')
-
-    // Очищаем объект
     setTimeout(() => URL.revokeObjectURL(url), 5000)
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="bg-white/20 backdrop-blur-md p-8 rounded-2xl shadow-lg w-full max-w-md flex flex-col gap-6">
-        <h2 className="text-2xl font-bold text-white text-center">Конфигурация готова:</h2>
+    <section className="step-screen">
+      <div className="step-card">
+        <h2 className="step-title">Конфигурация готова</h2>
 
-        {/* Блок конфигурации */}
-        <pre className="bg-white/20 backdrop-blur-sm p-4 rounded-xl text-black overflow-x-auto whitespace-pre-wrap">
-          {template}
-        </pre>
+        <pre className="config-output">{template}</pre>
 
-        {/* Кнопки */}
-        <div className="flex justify-between gap-3 mt-4">
-          <button
-            onClick={onReset}
-            className="flex-1 py-2 px-4 rounded-lg bg-white/30 backdrop-blur-sm hover:bg-white/40 text-white font-semibold transition bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 p-4"
-          >
-            На главную
-          </button>
-
-          <button
-            onClick={handleCopy}
-            className="flex-1 py-2 px-4 rounded-lg bg-white/30 backdrop-blur-sm hover:bg-white/40 text-white font-semibold transition bg-gradient-to-r from-green-400 via-green-500 to-green-800 p-4"
-          >
+        <div className="action-row">
+          <button onClick={onReset} className="btn btn-secondary">На главную</button>
+          <button onClick={handleCopy} className="btn btn-primary">
             {copied ? 'Скопировано!' : 'Скопировать'}
           </button>
         </div>
 
-        {/* Кнопка скачать */}
         <div hidden>
-          <button
-            onClick={handleDownload}
-            className="w-full py-2 px-4 rounded-lg bg-white/30 backdrop-blur-sm hover:bg-white/40 text-white font-semibold transition bg-gradient-to-r from-blue-400 via-blue-500 to-blue-800 p-4"
-          >
+          <button onClick={handleDownload} className="btn btn-secondary w-full">
             Скачать (только для WEB-версии)
           </button>
         </div>
 
-        {/* Выбор вендора */}
+        <label className="lg-label" htmlFor="resultVendor">Выбор производителя</label>
         <select
+          id="resultVendor"
           value={vendor}
           onChange={(e) => setVendor(e.target.value)}
-          className="w-full bg-white/30 backdrop-blur-sm p-2 rounded-lg text-black font-semibold"
+          className="select-container"
         >
           <option value="">Select vendor</option>
           <option value="Huawei">Huawei</option>
@@ -149,6 +117,6 @@ export default function ConfigResult({ data, onReset }) {
           <option value="ELTEX_MES3300">ELTEX_MES3300</option>
         </select>
       </div>
-    </div>
+    </section>
   )
 }
