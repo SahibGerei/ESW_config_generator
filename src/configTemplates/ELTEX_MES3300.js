@@ -1,9 +1,10 @@
 export default d => `
 
 !
+
 configure terminal
 ! 
-ip ssh seerver
+ip ssh server
 !
 ip ssh cipher aes128-ctr aes256-ctr
 !
