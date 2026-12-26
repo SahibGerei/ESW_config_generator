@@ -15,6 +15,10 @@
   --color-green-hover: #00A84E;
   --color-purple: #731982;
   --color-berry: #AA5AFF;
+  --color-berry-80: #8E4ED2;
+  --color-berry-20: #3B2B4C;
+  --color-night-80: #1E568E;
+  --color-night-20: #1F2D3B;
   --color-danger: #E46B72;
   --radius-card: 1rem;
   --radius-control: 0.65rem;
@@ -119,12 +123,13 @@ select {
 }
 
 .select-container {
-  accent-color: var(--color-berry);
+  accent-color: var(--color-berry-80);
+  background-color: var(--color-night-20);
 }
 
 .select-container:focus {
-  border-color: var(--color-berry);
-  box-shadow: 0 0 0 3px rgba(170, 90, 255, 0.2);
+  border-color: var(--color-berry-80);
+  box-shadow: 0 0 0 3px rgba(142, 78, 210, 0.14);
 }
 
 .input-glass:disabled,
@@ -135,12 +140,12 @@ select {
 
 .select-container option {
   color: var(--color-text);
-  background: var(--color-surface-raised);
+  background: var(--color-night-20);
 }
 
 .select-container option:checked {
   color: #FFFFFF;
-  background: var(--color-berry);
+  background: var(--color-berry-20);
 }
 
 .note {
