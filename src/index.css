@@ -14,6 +14,8 @@
   --color-green: #00B956;
   --color-green-hover: #00A84E;
   --color-purple: #731982;
+  --color-purple-soft: rgba(115, 25, 130, 0.16);
+  --color-purple-border: rgba(170, 90, 255, 0.22);
   --color-danger: #E46B72;
   --radius-card: 1rem;
   --radius-control: 0.65rem;
@@ -60,9 +62,9 @@ select {
   max-width: 48rem;
   padding: clamp(1.25rem, 4vw, 2.5rem);
   background: var(--color-surface);
-  border: 1px solid rgba(173, 180, 194, 0.12);
+  border: 1px solid rgba(170, 90, 255, 0.16);
   border-radius: var(--radius-card);
-  box-shadow: 0 1.25rem 3.5rem rgba(0, 0, 0, 0.22);
+  box-shadow: 0 1.25rem 3.5rem rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(170, 90, 255, 0.07);
 }
 
 .form-stack {
@@ -133,8 +135,8 @@ select {
   margin: 0.25rem 0;
   padding: 1rem 1.15rem;
   color: var(--color-text-muted);
-  background: rgba(30, 33, 39, 0.48);
-  border: 1px solid rgba(173, 180, 194, 0.12);
+  background: linear-gradient(110deg, rgba(115, 25, 130, 0.13), rgba(30, 33, 39, 0.48) 42%);
+  border: 1px solid rgba(170, 90, 255, 0.16);
   border-radius: var(--radius-control);
   font-size: 0.875rem;
   line-height: 1.55;
@@ -198,11 +200,12 @@ select {
 .btn-secondary {
   color: var(--color-text);
   background: var(--color-surface-raised);
-  border-color: var(--color-border);
+  border-color: rgba(170, 90, 255, 0.28);
 }
 
 .btn-secondary:hover {
   background: var(--color-border);
+  border-color: rgba(170, 90, 255, 0.42);
 }
 
 .step-screen {
@@ -220,9 +223,9 @@ select {
   gap: 1.25rem;
   padding: clamp(1.25rem, 4vw, 2rem);
   background: var(--color-surface);
-  border: 1px solid rgba(173, 180, 194, 0.12);
+  border: 1px solid rgba(170, 90, 255, 0.16);
   border-radius: var(--radius-card);
-  box-shadow: 0 1.25rem 3.5rem rgba(0, 0, 0, 0.22);
+  box-shadow: 0 1.25rem 3.5rem rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(170, 90, 255, 0.06);
 }
 
 .step-title {
@@ -237,8 +240,8 @@ select {
 .data-summary {
   padding: 0.75rem 1rem;
   color: var(--color-text);
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
+  background: linear-gradient(115deg, rgba(115, 25, 130, 0.12), var(--color-surface-raised) 55%);
+  border: 1px solid rgba(170, 90, 255, 0.2);
   border-radius: var(--radius-control);
 }
 
